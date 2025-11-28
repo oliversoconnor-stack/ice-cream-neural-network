@@ -1,0 +1,686 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 CourierNewPSMT;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c100000;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs28 \cf2 \cb2 \expnd0\expndtw0\kerning0
+<!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Ice Cream Neural Network</title>\
+    <style>\
+        :root \{\
+            --color-cream-50: rgba(252, 252, 249, 1);\
+            --color-cream-100: rgba(255, 255, 253, 1);\
+            --color-gray-200: rgba(245, 245, 245, 1);\
+            --color-slate-500: rgba(98, 108, 113, 1);\
+            --color-brown-600: rgba(94, 82, 64, 1);\
+            --color-charcoal-700: rgba(31, 33, 33, 1);\
+            --color-charcoal-800: rgba(38, 40, 40, 1);\
+            --color-teal-500: rgba(33, 128, 141, 1);\
+            --color-teal-600: rgba(29, 116, 128, 1);\
+            --color-teal-700: rgba(26, 104, 115, 1);\
+            --color-teal-300: rgba(50, 184, 198, 1);\
+            --color-gray-400: rgba(119, 124, 124, 1);\
+            --color-brown-600-rgb: 94, 82, 64;\
+            --color-teal-500-rgb: 33, 128, 141;\
+            --color-background: var(--color-cream-50);\
+            --color-surface: var(--color-cream-100);\
+            --color-text: rgba(19, 52, 59, 1);\
+            --color-text-secondary: var(--color-slate-500);\
+            --color-primary: var(--color-teal-500);\
+            --color-primary-hover: var(--color-teal-600);\
+            --color-primary-active: var(--color-teal-700);\
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);\
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);\
+        \}\
+\
+        @media (prefers-color-scheme: dark) \{\
+            :root \{\
+                --color-background: var(--color-charcoal-700);\
+                --color-surface: var(--color-charcoal-800);\
+                --color-text: var(--color-gray-200);\
+                --color-text-secondary: rgba(167, 169, 169, 0.7);\
+                --color-primary: var(--color-teal-300);\
+                --color-border: rgba(119, 124, 124, 0.3);\
+                --color-secondary: rgba(119, 124, 124, 0.15);\
+            \}\
+        \}\
+\
+        * \{\
+            box-sizing: border-box;\
+            margin: 0;\
+            padding: 0;\
+        \}\
+\
+        body \{\
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\
+            background: var(--color-background);\
+            color: var(--color-text);\
+            padding: 24px;\
+            line-height: 1.5;\
+        \}\
+\
+        .container \{\
+            max-width: 1200px;\
+            margin: 0 auto;\
+        \}\
+\
+        h1 \{\
+            font-size: 28px;\
+            margin-bottom: 24px;\
+            font-weight: 600;\
+        \}\
+\
+        .section \{\
+            background: var(--color-surface);\
+            border: 1px solid var(--color-border);\
+            border-radius: 12px;\
+            padding: 24px;\
+            margin-bottom: 24px;\
+        \}\
+\
+        .section h2 \{\
+            font-size: 18px;\
+            margin-bottom: 16px;\
+            font-weight: 600;\
+        \}\
+\
+        .input-group \{\
+            margin-bottom: 20px;\
+        \}\
+\
+        label \{\
+            display: block;\
+            margin-bottom: 8px;\
+            font-weight: 500;\
+            font-size: 14px;\
+        \}\
+\
+        input[type="range"] \{\
+            width: 100%;\
+            height: 6px;\
+            border-radius: 3px;\
+            background: var(--color-secondary);\
+            outline: none;\
+            -webkit-appearance: none;\
+        \}\
+\
+        input[type="range"]::-webkit-slider-thumb \{\
+            -webkit-appearance: none;\
+            appearance: none;\
+            width: 18px;\
+            height: 18px;\
+            border-radius: 50%;\
+            background: var(--color-primary);\
+            cursor: pointer;\
+        \}\
+\
+        input[type="range"]::-moz-range-thumb \{\
+            width: 18px;\
+            height: 18px;\
+            border-radius: 50%;\
+            background: var(--color-primary);\
+            cursor: pointer;\
+            border: none;\
+        \}\
+\
+        .value-display \{\
+            display: inline-block;\
+            margin-left: 8px;\
+            font-weight: 600;\
+            color: var(--color-primary);\
+        \}\
+\
+        select, input[type="text"] \{\
+            width: 100%;\
+            padding: 10px 12px;\
+            border: 1px solid var(--color-border);\
+            border-radius: 8px;\
+            background: var(--color-surface);\
+            color: var(--color-text);\
+            font-size: 14px;\
+            font-family: inherit;\
+        \}\
+\
+        .radio-group \{\
+            display: flex;\
+            gap: 16px;\
+            margin-top: 8px;\
+        \}\
+\
+        .radio-group label \{\
+            display: flex;\
+            align-items: center;\
+            gap: 6px;\
+            margin-bottom: 0;\
+        \}\
+\
+        button \{\
+            background: var(--color-primary);\
+            color: white;\
+            border: none;\
+            padding: 12px 24px;\
+            border-radius: 8px;\
+            font-size: 14px;\
+            font-weight: 500;\
+            cursor: pointer;\
+            transition: background 0.2s;\
+        \}\
+\
+        button:hover \{\
+            background: var(--color-primary-hover);\
+        \}\
+\
+        button:active \{\
+            background: var(--color-primary-active);\
+        \}\
+\
+        #nnCanvas \{\
+            width: 100%;\
+            height: 400px;\
+            border: 1px solid var(--color-border);\
+            border-radius: 8px;\
+            background: var(--color-surface);\
+        \}\
+\
+        .log-entry \{\
+            padding: 12px;\
+            border-bottom: 1px solid var(--color-border);\
+            font-size: 13px;\
+            font-family: 'Courier New', monospace;\
+        \}\
+\
+        .log-entry:last-child \{\
+            border-bottom: none;\
+        \}\
+\
+        .log-container \{\
+            max-height: 300px;\
+            overflow-y: auto;\
+            background: var(--color-surface);\
+            border-radius: 8px;\
+        \}\
+\
+        .grid \{\
+            display: grid;\
+            grid-template-columns: 1fr 1fr;\
+            gap: 16px;\
+        \}\
+\
+        @media (max-width: 768px) \{\
+            .grid \{\
+                grid-template-columns: 1fr;\
+            \}\
+        \}\
+\
+        .prediction-result \{\
+            margin-top: 16px;\
+            padding: 16px;\
+            background: var(--color-secondary);\
+            border-radius: 8px;\
+            font-weight: 500;\
+        \}\
+    </style>\
+</head>\
+<body>\
+    <div class="container">\
+        <h1>\uc0\u55356 \u57190  Ice Cream Flavor Neural Network Trainer</h1>\
+        \
+        <div class="section">\
+            <h2>Training Inputs</h2>\
+            <div class="grid">\
+                <div>\
+                    <div class="input-group">\
+                        <label>\
+                            Preferred Sweetness: <span class="value-display" id="sweetnessValue">3</span>\
+                        </label>\
+                        <input type="range" id="sweetness" min="1" max="5" value="3" step="1">\
+                    </div>\
+                    \
+                    <div class="input-group">\
+                        <label>\
+                            Preferred Richness: <span class="value-display" id="richnessValue">3</span>\
+                        </label>\
+                        <input type="range" id="richness" min="1" max="5" value="3" step="1">\
+                    </div>\
+                    \
+                    <div class="input-group">\
+                        <label>\
+                            Preferred Texture (1=Creamy, 5=Chewy): <span class="value-display" id="textureValue">3</span>\
+                        </label>\
+                        <input type="range" id="texture" min="1" max="5" value="3" step="1">\
+                    </div>\
+                </div>\
+                \
+                <div>\
+                    <div class="input-group">\
+                        <label>Flavor Preference:</label>\
+                        <select id="flavorType">\
+                            <option value="0">Classic</option>\
+                            <option value="1">Unique</option>\
+                        </select>\
+                    </div>\
+                    \
+                    <div class="input-group">\
+                        <label>Mix-ins/Toppings:</label>\
+                        <div class="radio-group">\
+                            <label>\
+                                <input type="radio" name="mixins" value="1" checked> Yes\
+                            </label>\
+                            <label>\
+                                <input type="radio" name="mixins" value="0"> No\
+                            </label>\
+                        </div>\
+                    </div>\
+                </div>\
+            </div>\
+            \
+            <button onclick="trainNetwork()">Add Training Data</button>\
+            <button onclick="predictFlavor()" style="margin-left: 8px; background: var(--color-teal-600);">Generate Ideal Flavor</button>\
+            \
+            <div id="predictionResult" class="prediction-result" style="display: none;"></div>\
+        </div>\
+        \
+        <div class="section">\
+            <h2>Neural Network Visualization</h2>\
+            <canvas id="nnCanvas"></canvas>\
+        </div>\
+        \
+        <div class="section">\
+            <h2>Training Log</h2>\
+            <div class="log-container" id="trainingLog">\
+                <div class="log-entry">Ready to train. Adjust inputs and click "Train Neural Network".</div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <script>\
+        // Neural Network Implementation\
+        class NeuralNetwork \{\
+            constructor(inputSize, hiddenSize, outputSize) \{\
+                this.inputSize = inputSize;\
+                this.hiddenSize = hiddenSize;\
+                this.outputSize = outputSize;\
+                \
+                // Initialize weights randomly\
+                this.weightsInputHidden = this.randomMatrix(inputSize, hiddenSize);\
+                this.weightsHiddenOutput = this.randomMatrix(hiddenSize, outputSize);\
+                this.biasHidden = this.randomArray(hiddenSize);\
+                this.biasOutput = this.randomArray(outputSize);\
+                \
+                this.learningRate = 0.1;\
+                this.trainingData = [];\
+            \}\
+            \
+            randomMatrix(rows, cols) \{\
+                const matrix = [];\
+                for (let i = 0; i < rows; i++) \{\
+                    matrix[i] = [];\
+                    for (let j = 0; j < cols; j++) \{\
+                        matrix[i][j] = Math.random() * 2 - 1;\
+                    \}\
+                \}\
+                return matrix;\
+            \}\
+            \
+            randomArray(size) \{\
+                const array = [];\
+                for (let i = 0; i < size; i++) \{\
+                    array[i] = Math.random() * 2 - 1;\
+                \}\
+                return array;\
+            \}\
+            \
+            sigmoid(x) \{\
+                return 1 / (1 + Math.exp(-x));\
+            \}\
+            \
+            sigmoidDerivative(x) \{\
+                return x * (1 - x);\
+            \}\
+            \
+            feedForward(inputs) \{\
+                // Input to hidden layer\
+                const hidden = [];\
+                for (let i = 0; i < this.hiddenSize; i++) \{\
+                    let sum = this.biasHidden[i];\
+                    for (let j = 0; j < this.inputSize; j++) \{\
+                        sum += inputs[j] * this.weightsInputHidden[j][i];\
+                    \}\
+                    hidden[i] = this.sigmoid(sum);\
+                \}\
+                \
+                // Hidden to output layer\
+                const output = [];\
+                for (let i = 0; i < this.outputSize; i++) \{\
+                    let sum = this.biasOutput[i];\
+                    for (let j = 0; j < this.hiddenSize; j++) \{\
+                        sum += hidden[j] * this.weightsHiddenOutput[j][i];\
+                    \}\
+                    output[i] = this.sigmoid(sum);\
+                \}\
+                \
+                return \{ hidden, output \};\
+            \}\
+            \
+            train(inputs, targetOutputs) \{\
+                // Forward pass\
+                const \{ hidden, output \} = this.feedForward(inputs);\
+                \
+                // Calculate output layer error\
+                const outputErrors = [];\
+                for (let i = 0; i < this.outputSize; i++) \{\
+                    outputErrors[i] = targetOutputs[i] - output[i];\
+                \}\
+                \
+                // Calculate output gradients\
+                const outputGradients = [];\
+                for (let i = 0; i < this.outputSize; i++) \{\
+                    outputGradients[i] = outputErrors[i] * this.sigmoidDerivative(output[i]);\
+                \}\
+                \
+                // Calculate hidden layer error\
+                const hiddenErrors = [];\
+                for (let i = 0; i < this.hiddenSize; i++) \{\
+                    let error = 0;\
+                    for (let j = 0; j < this.outputSize; j++) \{\
+                        error += outputGradients[j] * this.weightsHiddenOutput[i][j];\
+                    \}\
+                    hiddenErrors[i] = error;\
+                \}\
+                \
+                // Calculate hidden gradients\
+                const hiddenGradients = [];\
+                for (let i = 0; i < this.hiddenSize; i++) \{\
+                    hiddenGradients[i] = hiddenErrors[i] * this.sigmoidDerivative(hidden[i]);\
+                \}\
+                \
+                // Update weights hidden to output\
+                for (let i = 0; i < this.hiddenSize; i++) \{\
+                    for (let j = 0; j < this.outputSize; j++) \{\
+                        this.weightsHiddenOutput[i][j] += this.learningRate * outputGradients[j] * hidden[i];\
+                    \}\
+                \}\
+                \
+                // Update weights input to hidden\
+                for (let i = 0; i < this.inputSize; i++) \{\
+                    for (let j = 0; j < this.hiddenSize; j++) \{\
+                        this.weightsInputHidden[i][j] += this.learningRate * hiddenGradients[j] * inputs[i];\
+                    \}\
+                \}\
+                \
+                // Update biases\
+                for (let i = 0; i < this.outputSize; i++) \{\
+                    this.biasOutput[i] += this.learningRate * outputGradients[i];\
+                \}\
+                for (let i = 0; i < this.hiddenSize; i++) \{\
+                    this.biasHidden[i] += this.learningRate * hiddenGradients[i];\
+                \}\
+                \
+                // Calculate total error\
+                let totalError = 0;\
+                for (let i = 0; i < this.outputSize; i++) \{\
+                    totalError += Math.abs(outputErrors[i]);\
+                \}\
+                \
+                return totalError;\
+            \}\
+            \
+            predict(inputs) \{\
+                const \{ output \} = this.feedForward(inputs);\
+                return output;\
+            \}\
+        \}\
+        \
+        // Initialize neural network\
+        let nn = new NeuralNetwork(5, 6, 3);\
+        \
+        // Canvas drawing\
+        const canvas = document.getElementById('nnCanvas');\
+        const ctx = canvas.getContext('2d');\
+        \
+        function resizeCanvas() \{\
+            canvas.width = canvas.offsetWidth;\
+            canvas.height = canvas.offsetHeight;\
+            drawNetwork();\
+        \}\
+        \
+        window.addEventListener('resize', resizeCanvas);\
+        resizeCanvas();\
+        \
+        function drawNetwork() \{\
+            ctx.clearRect(0, 0, canvas.width, canvas.height);\
+            \
+            const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;\
+            const nodeColor = isDark ? '#32B8C6' : '#21808D';\
+            const connectionColor = isDark ? 'rgba(119, 124, 124, 0.3)' : 'rgba(94, 82, 64, 0.2)';\
+            const textColor = isDark ? '#f5f5f5' : '#134252';\
+            \
+            const layers = [5, 6, 3];\
+            const layerSpacing = canvas.width / (layers.length + 1);\
+            const nodeRadius = 12;\
+            \
+            const nodePositions = [];\
+            \
+            // Calculate node positions\
+            for (let l = 0; l < layers.length; l++) \{\
+                nodePositions[l] = [];\
+                const nodeCount = layers[l];\
+                const verticalSpacing = (canvas.height - 40) / (nodeCount + 1);\
+                \
+                for (let n = 0; n < nodeCount; n++) \{\
+                    const x = layerSpacing * (l + 1);\
+                    const y = verticalSpacing * (n + 1) + 20;\
+                    nodePositions[l].push(\{ x, y \});\
+                \}\
+            \}\
+            \
+            // Draw connections\
+            ctx.strokeStyle = connectionColor;\
+            ctx.lineWidth = 1;\
+            \
+            for (let l = 0; l < layers.length - 1; l++) \{\
+                for (let i = 0; i < nodePositions[l].length; i++) \{\
+                    for (let j = 0; j < nodePositions[l + 1].length; j++) \{\
+                        ctx.beginPath();\
+                        ctx.moveTo(nodePositions[l][i].x, nodePositions[l][i].y);\
+                        ctx.lineTo(nodePositions[l + 1][j].x, nodePositions[l + 1][j].y);\
+                        ctx.stroke();\
+                    \}\
+                \}\
+            \}\
+            \
+            // Draw nodes\
+            ctx.fillStyle = nodeColor;\
+            for (let l = 0; l < layers.length; l++) \{\
+                for (let n = 0; n < nodePositions[l].length; n++) \{\
+                    ctx.beginPath();\
+                    ctx.arc(nodePositions[l][n].x, nodePositions[l][n].y, nodeRadius, 0, Math.PI * 2);\
+                    ctx.fill();\
+                \}\
+            \}\
+            \
+            // Draw labels\
+            ctx.fillStyle = textColor;\
+            ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';\
+            ctx.textAlign = 'center';\
+            \
+            ctx.fillText('Input Layer', layerSpacing, 15);\
+            ctx.fillText('(5 neurons)', layerSpacing, canvas.height - 5);\
+            \
+            ctx.fillText('Hidden Layer', layerSpacing * 2, 15);\
+            ctx.fillText('(6 neurons)', layerSpacing * 2, canvas.height - 5);\
+            \
+            ctx.fillText('Output Layer', layerSpacing * 3, 15);\
+            ctx.fillText('(3 neurons)', layerSpacing * 3, canvas.height - 5);\
+        \}\
+        \
+        // Update slider values\
+        document.getElementById('sweetness').addEventListener('input', (e) => \{\
+            document.getElementById('sweetnessValue').textContent = e.target.value;\
+        \});\
+        \
+        document.getElementById('richness').addEventListener('input', (e) => \{\
+            document.getElementById('richnessValue').textContent = e.target.value;\
+        \});\
+        \
+        document.getElementById('texture').addEventListener('input', (e) => \{\
+            document.getElementById('textureValue').textContent = e.target.value;\
+        \});\
+        \
+        // Flavor database based on characteristics\
+        const flavorDatabase = \{\
+            classic: \{\
+                highSweet: ['Vanilla Bean', 'Chocolate Fudge', 'Strawberry', 'Butter Pecan'],\
+                medSweet: ['Coffee', 'Cookies and Cream', 'Mint Chip', 'Caramel Swirl'],\
+                lowSweet: ['Dark Chocolate', 'Espresso', 'Pistachio', 'Salted Caramel']\
+            \},\
+            unique: \{\
+                highSweet: ['Birthday Cake', 'Cotton Candy', 'Bubble Gum', 'Marshmallow Dream'],\
+                medSweet: ['Lavender Honey', 'Matcha Green Tea', 'Rose Petal', 'Earl Grey'],\
+                lowSweet: ['Black Sesame', 'Olive Oil', 'Balsamic Fig', 'Goat Cheese & Cherry']\
+            \}\
+        \};\
+        \
+        const mixinOptions = [\
+            'chocolate chips', 'cookie dough chunks', 'brownie pieces', 'caramel swirl',\
+            'crushed cookies', 'peanut butter cups', 'fudge ribbons', 'toffee bits',\
+            'sprinkles', 'nuts', 'fruit pieces', 'marshmallows'\
+        ];\
+        \
+        // Training function\
+        function trainNetwork() \{\
+            const sweetness = parseFloat(document.getElementById('sweetness').value) / 5;\
+            const richness = parseFloat(document.getElementById('richness').value) / 5;\
+            const texture = parseFloat(document.getElementById('texture').value) / 5;\
+            const flavorType = parseFloat(document.getElementById('flavorType').value);\
+            const mixins = parseFloat(document.querySelector('input[name="mixins"]:checked').value);\
+            \
+            const inputs = [sweetness, richness, texture, flavorType, mixins];\
+            \
+            // Create target outputs based on input characteristics\
+            const targetOutputs = [\
+                sweetness * 0.8 + richness * 0.2,\
+                texture * 0.6 + flavorType * 0.4,\
+                mixins * 0.7 + (1 - sweetness) * 0.3\
+            ];\
+            \
+            // Train for multiple epochs\
+            let totalError = 0;\
+            const epochs = 100;\
+            for (let i = 0; i < epochs; i++) \{\
+                totalError = nn.train(inputs, targetOutputs);\
+            \}\
+            \
+            // Store training data\
+            nn.trainingData.push(\{\
+                inputs,\
+                outputs: targetOutputs,\
+                timestamp: new Date().toLocaleTimeString()\
+            \});\
+            \
+            // Add to log\
+            const logContainer = document.getElementById('trainingLog');\
+            const logEntry = document.createElement('div');\
+            logEntry.className = 'log-entry';\
+            logEntry.innerHTML = `\
+                <strong>Training #$\{nn.trainingData.length\}</strong> - $\{new Date().toLocaleTimeString()\}<br>\
+                Inputs: [Sweetness: $\{(sweetness * 5).toFixed(1)\}, Richness: $\{(richness * 5).toFixed(1)\}, Texture: $\{(texture * 5).toFixed(1)\}, Type: $\{flavorType === 0 ? 'Classic' : 'Unique'\}, Mix-ins: $\{mixins === 1 ? 'Yes' : 'No'\}]<br>\
+                Error: $\{totalError.toFixed(4)\}<br>\
+                Target Output: [$\{targetOutputs.map(v => v.toFixed(3)).join(', ')\}]\
+            `;\
+            logContainer.insertBefore(logEntry, logContainer.firstChild);\
+            \
+            // Show result\
+            const resultDiv = document.getElementById('predictionResult');\
+            resultDiv.style.display = 'block';\
+            resultDiv.innerHTML = `\
+                <strong>\uc0\u10003  Training Data Added!</strong><br>\
+                Final Error: $\{totalError.toFixed(4)\}<br>\
+                Total Training Sessions: $\{nn.trainingData.length\}<br>\
+                <em>Click "Generate Ideal Flavor" to see predictions based on your inputs.</em>\
+            `;\
+            \
+            drawNetwork();\
+        \}\
+        \
+        // Prediction function\
+        function predictFlavor() \{\
+            if (nn.trainingData.length === 0) \{\
+                alert('Please add training data first by clicking "Add Training Data"!');\
+                return;\
+            \}\
+            \
+            const sweetness = parseFloat(document.getElementById('sweetness').value) / 5;\
+            const richness = parseFloat(document.getElementById('richness').value) / 5;\
+            const texture = parseFloat(document.getElementById('texture').value) / 5;\
+            const flavorType = parseFloat(document.getElementById('flavorType').value);\
+            const mixins = parseFloat(document.querySelector('input[name="mixins"]:checked').value);\
+            \
+            const inputs = [sweetness, richness, texture, flavorType, mixins];\
+            const prediction = nn.predict(inputs);\
+            \
+            // Generate flavor based on predictions and inputs\
+            const sweetnessLevel = sweetness > 0.66 ? 'highSweet' : (sweetness > 0.33 ? 'medSweet' : 'lowSweet');\
+            const typeKey = flavorType === 0 ? 'classic' : 'unique';\
+            \
+            const baseFlavors = flavorDatabase[typeKey][sweetnessLevel];\
+            const selectedFlavor = baseFlavors[Math.floor(prediction[0] * baseFlavors.length)];\
+            \
+            let flavorDescription = selectedFlavor;\
+            \
+            // Add texture descriptor\
+            if (texture < 0.3) \{\
+                flavorDescription += ' (Extra Creamy)';\
+            \} else if (texture > 0.7) \{\
+                flavorDescription += ' (with Chewy Texture)';\
+            \}\
+            \
+            // Add mix-ins if selected\
+            if (mixins === 1) \{\
+                const mixinIndex = Math.floor(prediction[2] * mixinOptions.length);\
+                flavorDescription += ` with $\{mixinOptions[mixinIndex]\}`;\
+            \}\
+            \
+            // Add richness note\
+            if (richness > 0.8) \{\
+                flavorDescription += ' - Premium Rich';\
+            \}\
+            \
+            // Show prediction result\
+            const resultDiv = document.getElementById('predictionResult');\
+            resultDiv.style.display = 'block';\
+            resultDiv.innerHTML = `\
+                <strong>\uc0\u55356 \u57190  Your Ideal Ice Cream Flavor:</strong><br>\
+                <div style="font-size: 18px; margin: 12px 0; color: var(--color-primary);">$\{flavorDescription\}</div>\
+                <strong>Neural Network Output:</strong> [$\{prediction.map(v => v.toFixed(3)).join(', ')\}]<br>\
+                <strong>Based on:</strong> Sweetness $\{(sweetness * 5).toFixed(1)\}, Richness $\{(richness * 5).toFixed(1)\}, Texture $\{(texture * 5).toFixed(1)\}, $\{flavorType === 0 ? 'Classic' : 'Unique'\} flavors, $\{mixins === 1 ? 'With' : 'No'\} mix-ins\
+            `;\
+            \
+            // Add to log\
+            const logContainer = document.getElementById('trainingLog');\
+            const logEntry = document.createElement('div');\
+            logEntry.className = 'log-entry';\
+            logEntry.style.backgroundColor = 'var(--color-secondary)';\
+            logEntry.innerHTML = `\
+                <strong>\uc0\u55356 \u57263  PREDICTION</strong> - $\{new Date().toLocaleTimeString()\}<br>\
+                <strong>Generated Flavor:</strong> $\{flavorDescription\}<br>\
+                Network Output: [$\{prediction.map(v => v.toFixed(3)).join(', ')\}]\
+            `;\
+            logContainer.insertBefore(logEntry, logContainer.firstChild);\
+        \}\
+        \
+        // Dark mode listener\
+        if (window.matchMedia) \{\
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawNetwork);\
+        \}\
+    </script>\
+</body>\
+</html>\
+}
